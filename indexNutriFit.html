@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NutriFit – Healthy mornings, built your way</title>
+<meta name="description" content="Pre-order customized millet breakfasts, watch them being made live, and pick them up on your route.">
+<style>
+:root{--bg:#0E271C;--card:#1F4430;--deep:#0A1A12;--lime:#A5D64C;--org:#F97316;--ink:#fff;--soft:#C9D9CE;--red:#E5533D;--grn:#3FB06A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+section{padding:4.5rem 0}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,7vw,4.8rem);font-weight:800}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin-bottom:.6rem}
+h3{font-size:1.1rem}
+.kick{color:var(--lime);font-weight:700;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.6rem}
+.sub{color:var(--soft);max-width:60ch;margin:0 0 2rem}
+.card{background:var(--card);border-radius:16px;padding:1.4rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.btn{display:inline-block;border:0;border-radius:12px;padding:.85rem 1.5rem;font:700 1rem inherit;cursor:pointer;text-decoration:none;background:var(--org);color:#fff}
+.btn.alt{background:transparent;border:2px solid var(--lime);color:var(--lime)}
+.btn:hover{filter:brightness(1.1)}
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(14,39,28,.94);backdrop-filter:blur(8px);border-bottom:1px solid #26513a}
+.bar{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:800;font-size:1.35rem}
+.brand b{color:var(--org)}
+.brand svg{width:38px;height:38px}
+nav ul{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;color:var(--soft);font-weight:600}
+nav a:hover{color:var(--lime)}
+#menu{display:none;background:none;border:1px solid #3a6a50;color:#fff;border-radius:10px;width:42px;height:42px;font-size:1.2rem;cursor:pointer}
+@media(max-width:780px){#menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:66px;background:var(--bg);border-bottom:1px solid #26513a}nav.open{display:block}nav ul{flex-direction:column;padding:1rem 1.25rem 1.4rem;gap:1rem}}
+/* hero */
+.hero{padding:4.5rem 0 3.5rem}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:2.5rem;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1 span{color:var(--lime)}
+.hero p{font-size:1.2rem;color:var(--soft);max-width:44ch;margin:1.4rem 0 1.8rem}
+.pill{display:inline-block;background:#1F4430;color:var(--lime);border-radius:99px;padding:.35rem .9rem;font-size:.85rem;font-weight:700;margin-bottom:1.2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.heroart{background:#fff;border-radius:28px;padding:2rem;display:grid;place-items:center}
+.heroart svg{width:min(260px,100%);height:auto}
+.heroart p{color:#0B3D1A;font-weight:800;font-size:2rem;margin:.4rem 0 0}
+.heroart p b{color:var(--org)}
+.num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--org);font-weight:800;margin-bottom:.8rem}
+/* builder */
+.build{display:grid;grid-template-columns:1.25fr 1fr;gap:1.4rem;align-items:start}
+@media(max-width:900px){.build{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1.1rem}
+.chip{border:1px solid #3a6a50;background:var(--deep);color:#fff;border-radius:99px;padding:.5rem 1.05rem;font:600 .95rem inherit;cursor:pointer}
+.chip[aria-pressed="true"],.chip[aria-selected="true"]{background:var(--lime);color:#0E271C;border-color:var(--lime)}
+.lab{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--lime);text-transform:uppercase}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.list{background:var(--deep);border-radius:12px;overflow:hidden}
+.list h4{margin:0;padding:.55rem .9rem;font-size:.85rem;letter-spacing:.12em}
+.list.keep h4{background:var(--grn)}.list.rem h4{background:var(--red)}
+.list ul{list-style:none;margin:0;padding:.5rem .9rem .8rem}
+.list li{padding:.28rem 0;font-size:.95rem}
+.list li small{display:block;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1rem}
+.stat{background:var(--deep);border-radius:12px;padding:.8rem;text-align:center}
+.stat b{display:block;font-size:1.7rem;color:var(--org)}
+.stat span{font-size:.72rem;letter-spacing:.12em;color:var(--lime);font-weight:700}
+.opt{background:var(--deep);border-radius:12px;padding:1rem;margin:1rem 0}
+.opt label{display:flex;gap:.6rem;align-items:center;font-weight:600;cursor:pointer}
+.opt input{width:1.15rem;height:1.15rem;accent-color:var(--org)}
+.tag{background:var(--org);border-radius:99px;font-size:.7rem;padding:.1rem .55rem;font-weight:800}
+#win{display:none;margin-top:.8rem}#win.on{display:block}
+.note{color:var(--soft);font-size:.9rem}
+.msg{margin-top:.9rem;min-height:1.4em;font-weight:600;color:var(--lime)}
+.err{color:#ff8a78}
+/* live */
+.live{display:grid;grid-template-columns:1.1fr .9fr;gap:1.2rem}
+@media(max-width:860px){.live{grid-template-columns:1fr}}
+.screen{background:var(--deep);border-radius:16px;padding:1.4rem}
+.badge{display:inline-block;background:#555;border-radius:99px;padding:.25rem .8rem;font-size:.8rem;font-weight:800}
+.badge.on{background:var(--red)}
+.now{font-size:1.7rem;font-weight:800;margin:1rem 0 .3rem}
+.bar2{height:10px;background:#26402F;border-radius:99px;overflow:hidden;margin:1rem 0 .4rem}
+.bar2 i{display:block;height:100%;width:0;background:var(--grn);transition:width .6s}
+.steps{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.45rem}
+.steps li{display:flex;gap:.6rem;align-items:center;color:#8aa597;font-size:.95rem}
+.steps li::before{content:"";width:12px;height:12px;border-radius:50%;background:#3C5C48;flex:none}
+.steps li.done{color:#fff}.steps li.done::before{background:var(--grn)}
+.steps li.cur{color:#fff;font-weight:700}.steps li.cur::before{background:var(--org)}
+.hy{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.5rem}
+.hy li{color:#8aa597}.hy li::before{content:"○  "}
+.hy li.ok{color:#fff}.hy li.ok::before{content:"✓  ";color:var(--grn);font-weight:800}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.bar2 i{transition:none}}
+/* form */
+form{display:grid;gap:1rem;max-width:560px}
+label.f{display:grid;gap:.35rem;font-weight:600}
+input[type=text],input[type=email],textarea{font:inherit;padding:.8rem 1rem;border-radius:10px;border:1px solid #3a6a50;background:var(--deep);color:#fff;width:100%}
+textarea{min-height:120px}
+footer{border-top:1px solid #26513a;padding:2rem 0;color:var(--soft);font-size:.92rem}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 64 64"><circle cx="20" cy="22" r="7" fill="#F5C242"/><circle cx="33" cy="17" r="7" fill="#F97316"/><circle cx="45" cy="23" r="6" fill="#A5D64C"/><path d="M7 28h50l-6 23a7 7 0 0 1-7 5H20a7 7 0 0 1-7-5z" fill="#F4EBD0"/><path d="M8 29h48" stroke="#7DB92E" stroke-width="5"/><path d="M32 51c-8-2-10-9-7-14 8 0 12 6 7 14z" fill="#2E9A57"/></symbol>
+</defs></svg>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="NutriFit home"><svg><use href="#mark"/></svg><span>Nutri<b>Fit</b></span></a>
+    <nav id="nav" aria-label="Main"><ul>
+      <li><a href="#how">How it works</a></li><li><a href="#build">Build your bowl</a></li><li><a href="#live">Live kitchen</a></li><li><a href="#more">Pickup &amp; plans</a></li><li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+  <div>
+    <span class="pill">Millet + protein boost</span>
+    <h1>Healthy mornings, <span>built your way.</span></h1>
+    <p>Choose what goes in, watch it being made live, and pick it up on your route. Breakfast for busy commuters.</p>
+    <div class="btns"><a class="btn" href="#build">Build my bowl</a><a class="btn alt" href="#how">See how it works</a></div>
+  </div>
+  <div class="heroart"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><p>Nutri<b>Fit</b></p></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="kick">How it works</div><h2>Simple, fresh and flexible.</h2>
+  <p class="sub">Three steps from your phone to your breakfast.</p>
+  <div class="grid3">
+    <div class="card"><div class="num">1</div><h3>Choose</h3><p class="note">Browse millet-based breakfast cups, oats and more.</p></div>
+    <div class="card"><div class="num">2</div><h3>Customize</h3><p class="note">Pick goals like no sugar, high protein or vegan, and see what stays and what goes.</p></div>
+    <div class="card"><div class="num">3</div><h3>Pre-order</h3><p class="note">Order before you reach the stop. Deliver now, or pick a time window if you want.</p></div>
+  </div>
+</div></section>
+
+<section id="build"><div class="wrap">
+  <div class="kick">Smart recipe builder</div><h2>You decide what goes in.</h2>
+  <p class="sub">Pick a product and your goals. The lists and nutrition update instantly.</p>
+  <div class="build">
+    <div class="card">
+      <div class="lab">1. Pick a product</div>
+      <div class="row" role="tablist" id="prods"></div>
+      <div class="lab">2. Set your goals</div>
+      <div class="row" id="goals">
+        <button class="chip" data-g="sugar" aria-pressed="false">No sugar</button>
+        <button class="chip" data-g="hp" aria-pressed="false">High protein</button>
+        <button class="chip" data-g="salt" aria-pressed="false">Low salt</button>
+        <button class="chip" data-g="vegan" aria-pressed="false">Vegan</button>
+      </div>
+      <div class="two">
+        <div class="list keep"><h4>ADD / KEEP</h4><ul id="keep"></ul></div>
+        <div class="list rem"><h4>REMOVE</h4><ul id="rem"></ul></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="kc">0</b><span>KCAL</span></div>
+        <div class="stat"><b id="pr">0</b><span>PROTEIN (G)</span></div>
+        <div class="stat"><b id="sg">0</b><span>ADDED SUGAR (G)</span></div>
+      </div>
+      <p class="note">Nutrition values are approximate and for illustration.</p>
+    </div>
+    <div class="card">
+      <div class="lab">3. When do you need it?</div>
+      <div class="opt"><strong>Deliver now</strong> <span class="tag" style="background:#3FB06A">DEFAULT</span>
+        <div class="note">Made fresh and ready in about 20 minutes.</div></div>
+      <div class="opt"><label><input type="checkbox" id="sch"> Choose a delivery window <span class="tag">OPTIONAL</span></label>
+        <div id="win"><div class="row" id="wins"></div><div class="note">Order 1 to 2 hours ahead. We start preparing about 20 minutes before your window.</div></div></div>
+      <button class="btn" id="order" style="width:100%">Place order</button>
+      <div class="msg" id="omsg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="live"><div class="wrap">
+  <div class="kick">Live kitchen view</div><h2>Watch your order being made.</h2>
+  <p class="sub">After you order, follow every ingredient and hygiene check. This page runs a demo simulation.</p>
+  <div class="live">
+    <div class="screen">
+      <span class="badge" id="lb">● IDLE</span>
+      <div class="now" id="now">No active order yet</div>
+      <div class="note" id="stp">Place an order above to start the live view.</div>
+      <div class="bar2"><i id="pb"></i></div>
+      <ul class="steps" id="steps"></ul>
+    </div>
+    <div class="screen"><div class="lab">Hygiene check</div>
+      <ul class="hy" id="hy"><li>Gloves worn</li><li>Hair cap on</li><li>Clean counter</li><li>Fresh ingredients</li><li>Sealed box</li></ul>
+      <p class="note" style="margin-top:1.2rem">Camera covers the prep counter only. Hygiene status comes from a staff checklist.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="more"><div class="wrap">
+  <div class="kick">Pickup &amp; plans</div><h2>Collect it on your route.</h2>
+  <p class="sub">Pickup first keeps costs low and timing reliable.</p>
+  <div class="grid3">
+    <div class="card"><h3>Pickup points</h3><p class="note">Shelves or lockers at stations, bus stops and office lobbies. Order, get a pickup code, collect on your way.</p></div>
+    <div class="card"><h3>Weekly breakfast plans</h3><p class="note">Subscribe for steady daily orders and a fixed pickup time for your commute.</p></div>
+    <div class="card"><h3>Safe and honest</h3><p class="note">Allergen labels on every item, real nutrition numbers and licensed kitchen partners.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="kick">Contact</div><h2>Tell us what you need.</h2>
+  <p class="sub">Questions, office tie-ups or pilot interest? Send a note.</p>
+  <form id="form" novalidate>
+    <label class="f">Name<input type="text" id="n" autocomplete="name"><span class="err" id="en"></span></label>
+    <label class="f">Email<input type="email" id="e" autocomplete="email"><span class="err" id="ee"></span></label>
+    <label class="f">Message<textarea id="m"></textarea><span class="err" id="em"></span></label>
+    <div><button class="btn" type="submit">Send message</button></div>
+    <div class="msg" id="fmsg" role="status"></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> NutriFit · Founder: Nitin · Idea-stage demo. No real orders are placed on this page.</div></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+// data: n=name q=qty k=kcal p=protein s=added sugar t=tag hp=only with high protein alt=vegan swap
+var P={
+oats:{name:"Oats bowl",items:[
+ {n:"Rolled oats",q:"50 g",k:190,p:6.5},
+ {n:"Milk",q:"150 ml",k:80,p:5,t:"dairy",alt:{n:"Soy milk",q:"150 ml",k:60,p:5}},
+ {n:"Banana",q:"1",k:105,p:1.3},
+ {n:"Sugar",q:"1 tsp",k:16,p:0,s:4,t:"sugar"},
+ {n:"Black raisins",q:"15 g",k:45,p:.5},
+ {n:"Chia seeds",q:"1 tsp",k:25,p:.8},
+ {n:"Peanut butter",q:"1 tbsp",k:95,p:4,hp:1}]},
+millet:{name:"Millet cup",items:[
+ {n:"Foxtail millet",q:"60 g",k:215,p:6},
+ {n:"Curd",q:"100 g",k:60,p:3.5,t:"dairy",alt:{n:"Coconut yogurt",q:"100 g",k:80,p:1}},
+ {n:"Apple",q:"½",k:50,p:.3},
+ {n:"Honey",q:"1 tsp",k:21,p:0,s:5,t:"sugar"},
+ {n:"Mixed seeds",q:"1 tbsp",k:55,p:2.5},
+ {n:"Roasted chana",q:"20 g",k:75,p:4,hp:1}]},
+poha:{name:"Veg poha",items:[
+ {n:"Poha",q:"60 g",k:210,p:4},
+ {n:"Peas and carrot",q:"40 g",k:30,p:2},
+ {n:"Extra salt",q:"1 tsp",k:0,p:0,t:"salt"},
+ {n:"Sev topping",q:"10 g",k:55,p:1.5,t:"salt"},
+ {n:"Lemon and coriander",q:"1 tbsp",k:5,p:0},
+ {n:"Roasted peanuts",q:"15 g",k:85,p:3.7,hp:1}]}};
+var why={sugar:"Added sugar",salt:"High salt",dairy:"Not vegan"};
+var cur="oats",goal={sugar:0,hp:0,salt:0,vegan:0},win=null,timer=null,kept=[];
+var WINS=["7:30–8:00 AM","8:00–8:30 AM","8:30–9:00 AM","9:00–9:30 AM","9:30–10:00 AM"];
+
+// product tabs
+Object.keys(P).forEach(function(id){var b=document.createElement("button");b.className="chip";b.textContent=P[id].name;b.setAttribute("role","tab");b.dataset.p=id;
+ b.onclick=function(){cur=id;render()};$("prods").appendChild(b)});
+// goal chips
+document.querySelectorAll("#goals .chip").forEach(function(c){c.onclick=function(){var g=c.dataset.g;goal[g]=goal[g]?0:1;c.setAttribute("aria-pressed",!!goal[g]);render()}});
+// windows
+WINS.forEach(function(w){var b=document.createElement("button");b.className="chip";b.textContent=w;b.setAttribute("aria-pressed","false");
+ b.onclick=function(){win=w;document.querySelectorAll("#wins .chip").forEach(function(x){x.setAttribute("aria-pressed",x===b)})};$("wins").appendChild(b)});
+$("sch").onchange=function(){$("win").classList.toggle("on",this.checked);if(!this.checked)win=null};
+
+function render(){
+ document.querySelectorAll("#prods .chip").forEach(function(b){b.setAttribute("aria-selected",b.dataset.p===cur)});
+ var keep=[],rem=[],k=0,p=0,s=0;
+ P[cur].items.forEach(function(it){
+  if(it.hp&&!goal.hp)return;
+  if(goal.sugar&&it.t==="sugar"){rem.push([it.n+" ("+it.q+")",why.sugar]);return}
+  if(goal.salt&&it.t==="salt"){rem.push([it.n+" ("+it.q+")",why.salt]);return}
+  var x=it;
+  if(goal.vegan&&it.t==="dairy"){if(it.alt){x=it.alt;keep.push([x.n+" ("+x.q+")","swapped from "+it.n]);k+=x.k;p+=x.p;return}rem.push([it.n+" ("+it.q+")",why.dairy]);return}
+  keep.push([x.n+" ("+x.q+")",it.hp?"protein add-on":""]);k+=x.k;p+=x.p;s+=x.s||0});
+ var fill=function(id,arr,empty){var ul=$(id);ul.innerHTML="";if(!arr.length){ul.innerHTML="<li><small>"+empty+"</small></li>";return}
+  arr.forEach(function(r){var li=document.createElement("li");li.textContent=r[0];if(r[1]){var sm=document.createElement("small");sm.textContent=r[1];li.appendChild(sm)}ul.appendChild(li)})};
+ fill("keep",keep,"Nothing selected");fill("rem",rem,"Nothing removed yet. Pick a goal above.");
+ $("kc").textContent=Math.round(k);$("pr").textContent=p.toFixed(1).replace(".0","");$("sg").textContent=s;
+ kept=keep.map(function(r){return r[0]});
+}
+
+function mins(w){var m=w.match(/(\d+):(\d+)/);return +m[1]*60+ +m[2]}
+function fmt(t){var h=Math.floor(t/60),m=t%60;return h+":"+(m<10?"0":"")+m+" AM"}
+
+$("order").onclick=function(){
+ var msg=$("omsg");msg.className="msg";
+ if($("sch").checked&&!win){msg.className="msg err";msg.textContent="Choose a delivery window, or untick the option to get it now.";return}
+ var code="NF-"+(1000+Math.floor(Math.random()*9000));
+ if($("sch").checked){var start=mins(win)-20;
+  msg.textContent="Order "+code+" confirmed for "+win+". Preparation starts around "+fmt(start)+". Live view starts then.";
+  startLive(code,true);return}
+ msg.textContent="Order "+code+" placed. Ready in about 20 minutes. Watch it below.";
+ startLive(code,false);
+ $("live").scrollIntoView({behavior:"smooth"});
+};
+
+function startLive(code,scheduled){
+ clearInterval(timer);
+ var steps=kept.map(function(n){return "Adding "+n}).concat(["Packing and sealing"]);
+ var ul=$("steps");ul.innerHTML="";steps.forEach(function(t){var li=document.createElement("li");li.textContent=t;ul.appendChild(li)});
+ var hy=document.querySelectorAll("#hy li");hy.forEach(function(l){l.className=""});
+ $("pb").style.width="0";
+ if(scheduled){$("lb").className="badge";$("lb").textContent="● SCHEDULED";$("now").textContent="Waiting for your window";
+  $("stp").textContent="Demo: the live view will start when preparation begins. It is shown here as a preview.";}
+ var i=0;
+ function tick(){
+  var lis=ul.children;
+  for(var j=0;j<lis.length;j++)lis[j].className=j<i?"done":(j===i?"cur":"");
+  if(i>=steps.length){clearInterval(timer);$("lb").className="badge";$("lb").textContent="● DONE";$("now").textContent="Packed and ready!";
+   $("stp").textContent="Pickup code "+code+". Collect it at your pickup point.";$("pb").style.width="100%";hy.forEach(function(l){l.className="ok"});return}
+  $("lb").className="badge on";$("lb").textContent="● LIVE";$("now").textContent=steps[i];
+  $("stp").textContent="Step "+(i+1)+" of "+steps.length+" · about "+Math.round((i+1)/steps.length*20)+" of 20 min";
+  $("pb").style.width=Math.round(i/steps.length*100)+"%";
+  var upto=Math.floor(i/steps.length*5);hy.forEach(function(l,idx){l.className=idx<upto?"ok":""});
+  i++;
+ }
+ tick();timer=setInterval(tick,2200);
+}
+
+$("menu").onclick=function(){var o=$("nav").classList.toggle("open");this.setAttribute("aria-expanded",o)};
+$("nav").onclick=function(e){if(e.target.tagName==="A"){this.classList.remove("open");$("menu").setAttribute("aria-expanded","false")}};
+
+$("form").addEventListener("submit",function(ev){ev.preventDefault();
+ var n=$("n").value.trim(),e=$("e").value.trim(),m=$("m").value.trim(),ok=true;
+ $("en").textContent=n?"":(ok=false,"Enter your name.");
+ $("ee").textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)?"":(ok=false,"Enter a valid email, like name@example.com.");
+ $("em").textContent=m.length>=10?"":(ok=false,"Write at least a short sentence.");
+ if(!ok)return;$("fmsg").textContent="Thanks, "+n+"! We will reply soon. (Demo form: nothing is sent yet.)";this.reset()});
+
+$("yr").textContent=new Date().getFullYear();
+render();
+})();
+</script>
+</body>
+</html>
